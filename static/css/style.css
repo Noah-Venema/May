@@ -1,3 +1,108 @@
+/* ==========================================================================
+   May Crew Contracting — Theme
+   Colors: forest green (primary) + warm tan/beige (accent)
+   Fonts: Oswald (headings) + Lato (body)
+   ========================================================================== */
+
+:root {
+    --brand-green-dark: #0F2439;
+    --brand-green: #16324F;
+    --brand-green-light: #2C4A68;
+    --brand-tan: #E37B3C;
+    --brand-tan-light: #F2F4F6;
+    --brand-cream: #FFFFFF;
+    --brand-text: #22303D;
+    --brand-gray: #C9CED3;
+}
+
 body {
-    padding-top: 0;
+    font-family: 'Lato', sans-serif;
+    color: var(--brand-text);
+    background-color: var(--brand-cream);
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.02em;
+}
+
+/* Navbar & footer */
+.navbar-brand-theme {
+    background-color: var(--brand-green-dark);
+}
+
+.footer-theme {
+    background-color: var(--brand-green-dark);
+}
+
+/* Hero / call-to-action sections (replaces bg-secondary / bg-dark usage) */
+.section-hero {
+    background-color: var(--brand-green);
+    color: #fff;
+}
+
+.section-hero .lead,
+.section-hero p {
+    color: var(--brand-gray);
+}
+
+/* Alternating section background (replaces bg-light) */
+.section-alt {
+    background-color: var(--brand-tan-light);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--brand-tan);
+    border-color: var(--brand-tan);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #C9662B;
+    border-color: #C9662B;
+}
+
+.btn-outline-secondary,
+.btn-outline-light {
+    color: var(--brand-tan);
+    border-color: var(--brand-tan);
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-light:hover {
+    background-color: var(--brand-tan);
+    border-color: var(--brand-tan);
+    color: #fff;
+}
+
+.section-hero .btn-light {
+    background-color: var(--brand-tan);
+    border-color: var(--brand-tan);
+    color: #fff;
+    font-weight: 700;
+}
+
+.section-hero .btn-light:hover {
+    background-color: #C9662B;
+    border-color: #C9662B;
+}
+
+/* Photo placeholder spots: consistent styling wherever a real photo will go */
+.photo-spot {
+    background-color: var(--brand-tan-light);
+    border: 2px dashed var(--brand-gray);
+    color: var(--brand-green);
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+}
+
+/* Cards (testimonials, etc.) */
+.card {
+    border-color: var(--brand-gray);
+}
+
+.card .text-warning {
+    color: var(--brand-tan) !important;
 }
