@@ -32,6 +32,15 @@ h1, h2, h3, h4, h5, h6,
     background-color: var(--brand-green-dark);
 }
 
+.navbar-brand-theme .nav-link {
+    transition: color 0.15s ease-in-out;
+}
+
+.navbar-brand-theme .nav-link:hover,
+.navbar-brand-theme .nav-link.active {
+    color: var(--brand-tan) !important;
+}
+
 .footer-theme {
     background-color: var(--brand-green-dark);
 }
@@ -45,6 +54,12 @@ h1, h2, h3, h4, h5, h6,
 .section-hero .lead,
 .section-hero p {
     color: var(--brand-gray);
+}
+
+.hero-eyebrow {
+    color: var(--brand-tan);
+    letter-spacing: 0.1em;
+    font-size: 0.9rem;
 }
 
 /* Alternating section background (replaces bg-light) */
@@ -101,8 +116,20 @@ h1, h2, h3, h4, h5, h6,
 /* Cards (testimonials, etc.) */
 .card {
     border-color: var(--brand-gray);
+    transition: box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
+}
+
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
 }
 
 .card .text-warning {
     color: var(--brand-tan) !important;
+}
+
+/* Service / value icons used on homepage feature grids */
+.service-icon {
+    font-size: 2.25rem;
+    color: var(--brand-tan);
 }
