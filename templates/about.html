@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}About Us · {{ company.name }}{% endblock %}
+
+{% block content %}
+<section class="bg-secondary bg-gradient text-white text-center py-5">
+    <div class="container py-4">
+        <h1 class="fw-bold">About Us</h1>
+    </div>
+</section>
+
+<!-- Section 1: Who We Are -->
+<section class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-md-7">
+            <h2 class="fw-bold mb-3">Who We Are</h2>
+            <p class="fs-5">
+                {{ company.name }} is a family-owned and operated business based in
+                Allendale, Michigan. We specialize in home construction, repairs,
+                drywall installation and finishing, and painting — but we're also
+                happy to take on handyman jobs of all sizes.
+            </p>
+            <p class="fs-5">
+                What sets us apart? We treat every home like it's our own. From the
+                first phone call to the final walkthrough, we're committed to clear
+                communication, quality workmanship, and making sure you're
+                completely satisfied.
+            </p>
+        </div>
+        <div class="col-md-5">
+            <div class="ratio ratio-4x3 bg-light border rounded d-flex align-items-center justify-content-center text-muted">
+                <!-- TODO: Add photo of the crew or a project here -->
+                <span>[ Crew / project photo coming soon ]</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 2: Our Story -->
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="fw-bold mb-3">Our Story</h2>
+        <p class="fs-5">
+            {{ company.name }} was built on the idea that home improvement should
+            be stress-free and straightforward.
+            <!-- TODO: Ask Breanna for years in business and founder's name -->
+            [ Years in business — ask Breanna ] years ago,
+            [ Founder's name — ask Breanna ] started this company with a simple
+            goal: do great work, treat people fairly, and build lasting
+            relationships with customers.
+        </p>
+        <p class="fs-5">
+            Today, that same philosophy drives everything we do. We're proud to be
+            a local, family-run business that serves Allendale, Grand Haven, and
+            the surrounding West Michigan communities.
+        </p>
+        <p class="fs-5 fst-italic text-muted">
+            <!-- TODO: Add a line about why they love what they do -->
+            [ Add a line about why the team loves what they do ]
+        </p>
+    </div>
+</section>
+
+<!-- Section 3: What We Believe -->
+<section class="container py-5">
+    <h2 class="fw-bold mb-4 text-center">What We Believe</h2>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+            <h5 class="fw-bold">Quality First</h5>
+            <p>We don't cut corners. Every project, big or small, gets our full attention.</p>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <h5 class="fw-bold">Clear Communication</h5>
+            <p>You'll never be left wondering what's happening. We keep you updated every step of the way.</p>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <h5 class="fw-bold">Respect for Your Home</h5>
+            <p>We clean up daily, protect your space, and treat your property with care.</p>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <h5 class="fw-bold">Fair Pricing</h5>
+            <p>No hidden fees, no surprises. Just honest, reasonable estimates.</p>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <h5 class="fw-bold">Family Values</h5>
+            <p>This isn't just a business to us. It's our name, our reputation, and our legacy.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: What Our Customers Say -->
+<section class="bg-light py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-4">What Our Customers Say</h2>
+        <blockquote class="blockquote fs-5 fst-italic mx-auto" style="max-width: 700px;">
+            "From the first phone call to the follow up phone call after the work
+            was completed, they were very professional. Love the fact that this is
+            a family business."
+        </blockquote>
+        <!-- TODO: Add 1-2 more reviews here or link to full Testimonials page -->
+        <p class="mt-3">
+            <a href="#" class="btn btn-outline-secondary">Read More Testimonials</a>
+        </p>
+    </div>
+</section>
+
+<!-- Section 5: Meet the Team -->
+<section class="container py-5">
+    <h2 class="fw-bold mb-4 text-center">Meet the Team</h2>
+    <div class="row justify-content-center">
+        <div class="col-md-4 text-center">
+            <div class="ratio ratio-1x1 bg-light border rounded-circle d-flex align-items-center justify-content-center text-muted mb-3">
+                <!-- TODO: Add team photo -->
+                <span>[ Photo ]</span>
+            </div>
+            <h5 class="fw-bold mb-0">Breanna</h5>
+            <!-- TODO: Ask Breanna for role/title -->
+            <p class="text-muted">[ Role / title — ask Breanna ]</p>
+            <p>
+                Breanna is the friendly voice on the phone and makes sure every
+                project runs smoothly.
+            </p>
+        </div>
+        <!-- TODO: Ask Breanna if she wants to include other team members -->
+    </div>
+</section>
+
+<!-- Section 6: Service Area -->
+<section class="bg-light py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3">Service Area</h2>
+        <p class="fs-5">We proudly serve:</p>
+        <ul class="list-unstyled fs-5">
+            <li>Allendale</li>
+            <li>Grand Haven</li>
+            <!-- TODO: Ask Breanna about other towns served -->
+        </ul>
+        <p>Don't see your town? Give us a call — we're always happy to talk about your project!</p>
+    </div>
+</section>
+
+<!-- Section 7: Call to Action -->
+<section class="container py-5 text-center">
+    <h2 class="fw-bold mb-3">Ready to get started?</h2>
+    <p class="fs-5 mb-4">
+        Call Breanna today at <a href="tel:{{ company.phone }}">{{ company.phone }}</a>
+        or email us at <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+    </p>
+    <a href="tel:{{ company.phone }}" class="btn btn-primary btn-lg">Call {{ company.phone }}</a>
+</section>
+{% endblock %}
