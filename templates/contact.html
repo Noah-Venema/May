@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Contact · {{ company.name }}{% endblock %}
+
+{% block content %}
+<section class="bg-secondary bg-gradient text-white text-center py-5">
+    <div class="container py-4">
+        <h1 class="fw-bold">Contact Us</h1>
+    </div>
+</section>
+
+<section class="container py-5 text-center">
+    <!-- TODO: Build out full contact form / map in feature/contact-page -->
+    <p class="fs-5">
+        Call {{ company.contact_name }} at
+        <a href="tel:{{ company.phone }}">{{ company.phone }}</a>
+        or email <a href="mailto:{{ company.email }}">{{ company.email }}</a>.
+    </p>
+</section>
+{% endblock %}

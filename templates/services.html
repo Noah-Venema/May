@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Services · {{ company.name }}{% endblock %}
+
+{% block content %}
+<section class="bg-secondary bg-gradient text-white text-center py-5">
+    <div class="container py-4">
+        <h1 class="fw-bold">Our Services</h1>
+        <p class="lead">Quality craftsmanship for {{ company.serves }}</p>
+    </div>
+</section>
+
+<!-- Service 1: Home Construction -->
+<section class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-md-6 order-md-1">
+            <h2 class="fw-bold mb-3">Home Construction</h2>
+            <p class="fs-5">
+                From ground-up builds to major additions, we bring your vision
+                to life with quality craftsmanship and attention to detail
+                every step of the way.
+            </p>
+            <a href="{{ url_for('contact') }}" class="btn btn-primary">Request a Quote</a>
+        </div>
+        <div class="col-md-6 order-md-2">
+            <div class="ratio ratio-4x3 bg-light border rounded d-flex align-items-center justify-content-center text-muted">
+                <!-- TODO: Add photo of a construction project -->
+                <span>[ Home construction photo ]</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service 2: Repairs -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 order-md-2">
+                <h2 class="fw-bold mb-3">Repairs</h2>
+                <p class="fs-5">
+                    Whether it's storm damage, wear and tear, or an unexpected
+                    issue, we handle repairs quickly and correctly so your home
+                    stays safe and sound.
+                </p>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Request a Quote</a>
+            </div>
+            <div class="col-md-6 order-md-1">
+                <div class="ratio ratio-4x3 bg-light border rounded d-flex align-items-center justify-content-center text-muted">
+                    <!-- TODO: Add photo of a repair project -->
+                    <span>[ Repair project photo ]</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service 3: Drywall Installation & Finishing -->
+<section class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-md-6 order-md-1">
+            <h2 class="fw-bold mb-3">Drywall Installation &amp; Finishing</h2>
+            <p class="fs-5">
+                Clean, smooth, professional-grade drywall work — from full
+                installations to seamless patch-and-finish repairs.
+            </p>
+            <a href="{{ url_for('contact') }}" class="btn btn-primary">Request a Quote</a>
+        </div>
+        <div class="col-md-6 order-md-2">
+            <div class="ratio ratio-4x3 bg-light border rounded d-flex align-items-center justify-content-center text-muted">
+                <!-- TODO: Add photo of drywall work -->
+                <span>[ Drywall project photo ]</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service 4: Painting -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 order-md-2">
+                <h2 class="fw-bold mb-3">Painting</h2>
+                <p class="fs-5">
+                    Interior and exterior painting done right — with careful
+                    prep, clean lines, and daily cleanup so your space stays
+                    livable throughout the job.
+                </p>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Request a Quote</a>
+            </div>
+            <div class="col-md-6 order-md-1">
+                <div class="ratio ratio-4x3 bg-light border rounded d-flex align-items-center justify-content-center text-muted">
+                    <!-- TODO: Add photo of a painting project -->
+                    <span>[ Painting project photo ]</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service 5: Handyman Jobs -->
+<section class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-md-6 order-md-1">
+            <h2 class="fw-bold mb-3">Handyman Jobs</h2>
+            <p class="fs-5">
+                No job too small — from fixing a squeaky door to tackling your
+                to-do list, we're happy to help keep your home running
+                smoothly.
+            </p>
+            <a href="{{ url_for('contact') }}" class="btn btn-primary">Request a Quote</a>
+        </div>
+        <div class="col-md-6 order-md-2">
+            <div class="ratio ratio-4x3 bg-light border rounded d-flex align-items-center justify-content-center text-muted">
+                <!-- TODO: Add photo of a handyman job -->
+                <span>[ Handyman job photo ]</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="bg-secondary bg-gradient text-white text-center py-5">
+    <div class="container">
+        <h2 class="fw-bold mb-3">Ready to start your project?</h2>
+        <a href="tel:{{ company.phone }}" class="btn btn-light btn-lg me-2">Call {{ company.phone }}</a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg">Contact Us</a>
+    </div>
+</section>
+{% endblock %}
