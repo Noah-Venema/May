@@ -122,8 +122,25 @@
 <section class="section-hero text-center py-5">
     <div class="container">
         <h2 class="fw-bold mb-3">Ready to start your project?</h2>
-        <a href="tel:{{ company.phone }}" class="btn btn-light btn-lg me-2">Call {{ company.phone }}</a>
+        <a href="tel:{{ company.phone_tel }}" class="btn btn-light btn-lg me-2">Call {{ company.phone }}</a>
         <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg">Contact Us</a>
+    </div>
+</section>
+
+<!-- Quick services recap (fills the gap before the footer) -->
+<section class="section-alt py-4">
+    <div class="container text-center">
+        <div class="services-recap-row">
+            <span>Home Construction</span>
+            <span class="text-brand-accent">&#10022;</span>
+            <span>Repairs</span>
+            <span class="text-brand-accent">&#10022;</span>
+            <span>Drywall</span>
+            <span class="text-brand-accent">&#10022;</span>
+            <span>Painting</span>
+            <span class="text-brand-accent">&#10022;</span>
+            <span>Handyman Jobs</span>
+        </div>
     </div>
 </section>
 {% endblock %}
