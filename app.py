@@ -30,5 +30,16 @@ def about():
     return render_template("about.html")
 
 
+@app.route("/services")
+def services():
+    return render_template("services.html")
+
+
+@app.route("/contact")
+def contact():
+    # TODO: build out full Contact page (form, map, etc.) in feature/contact-page
+    return render_template("contact.html")
+
+
 if __name__ == "__main__":
     app.run(debug=True)
