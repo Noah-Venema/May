@@ -35,6 +35,11 @@ def services():
     return render_template("services.html")
 
 
+@app.route("/testimonials")
+def testimonials():
+    return render_template("testimonials.html")
+
+
 @app.route("/contact")
 def contact():
     # TODO: build out full Contact page (form, map, etc.) in feature/contact-page

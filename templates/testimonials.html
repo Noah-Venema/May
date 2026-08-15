@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Testimonials · {{ company.name }}{% endblock %}
+
+{% block content %}
+<section class="bg-secondary bg-gradient text-white text-center py-5">
+    <div class="container py-4">
+        <h1 class="fw-bold">What Our Customers Say</h1>
+        <p class="lead">Real feedback from real clients in {{ company.serves }}</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <p class="fs-2 text-warning mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                    <blockquote class="blockquote flex-grow-1">
+                        <p class="fs-6">
+                            "May Crew came out and painted five rooms at my home in
+                            Grand Haven. They were very professional, timely and at
+                            a reasonable price. They cleaned up every day before
+                            leaving and kept me informed on what was going on. I
+                            found out they also do handyman jobs. I will be calling
+                            them back for all of those!"
+                        </p>
+                    </blockquote>
+                    <footer class="blockquote-footer mt-2">Brenda Adams</footer>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <p class="fs-2 text-warning mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                    <blockquote class="blockquote flex-grow-1">
+                        <p class="fs-6">
+                            "I would recommend May Crew Contracting to anyone. From
+                            the first phone call to the follow up phone call after
+                            the work was completed, they were very professional.
+                            Love the fact that this is a family business. Very
+                            understanding of what we wanted done, moved and
+                            replaced all the furniture in each room. They continued
+                            working until everything was completed then did a walk
+                            through with us before leaving to make sure we were OK
+                            with the job."
+                        </p>
+                    </blockquote>
+                    <footer class="blockquote-footer mt-2">Lillian Overton</footer>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <p class="fs-2 text-warning mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                    <blockquote class="blockquote flex-grow-1">
+                        <p class="fs-6">"Very professional and fun to work with!"</p>
+                    </blockquote>
+                    <footer class="blockquote-footer mt-2">Noelle Davis</footer>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container pb-5 text-center">
+    <!-- Google Business Profile / Maps reviews link -->
+    <a href="https://maps.app.goo.gl/uHPNGSXCF5BBkmpN9" class="btn btn-outline-secondary" target="_blank" rel="noopener">
+        Read More Reviews on Google
+    </a>
+</section>
+
+<section class="bg-secondary bg-gradient text-white text-center py-5">
+    <div class="container">
+        <h2 class="fw-bold mb-3">Ready to join our happy customers?</h2>
+        <a href="tel:{{ company.phone }}" class="btn btn-light btn-lg me-2">Call {{ company.phone }}</a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg">Contact Us</a>
+    </div>
+</section>
+{% endblock %}
