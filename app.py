@@ -45,5 +45,13 @@ def contact():
     return render_template("contact.html")
 
 
+@app.route("/payment")
+def payment():
+    # NOTE: Payment processing is not yet wired up. This page is UI-only
+    # until the business sets up their own Stripe (or other processor)
+    # account and shares the necessary API keys/credentials.
+    return render_template("payment.html")
+
+
 if __name__ == "__main__":
     app.run(debug=True)
