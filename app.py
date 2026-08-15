@@ -42,7 +42,6 @@ def testimonials():
 
 @app.route("/contact")
 def contact():
-    # TODO: build out full Contact page (form, map, etc.) in feature/contact-page
     return render_template("contact.html")
 
 
