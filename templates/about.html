@@ -37,51 +37,57 @@
 </section>
 
 <!-- Section 2: Our Story -->
-<section class="section-alt py-5">
+<section class="section-alt py-5 spotlight-section">
     <div class="container">
-        <h2 class="fw-bold mb-3">Our Story</h2>
-        <p class="fs-5">
-            {{ company.name }} was built on the idea that home improvement should
-            be stress-free and straightforward.
-            <!-- TODO: Ask Breanna for years in business and founder's name -->
-            [ Years in business — ask Breanna ] years ago,
-            [ Founder's name — ask Breanna ] started this company with a simple
-            goal: do great work, treat people fairly, and build lasting
-            relationships with customers.
-        </p>
-        <p class="fs-5">
-            Today, that same philosophy drives everything we do. We're proud to be
-            a local, family-run business that serves Allendale, Grand Haven, and
-            the surrounding West Michigan communities.
-        </p>
-        <p class="fs-5 fst-italic text-muted">
-            <!-- TODO: Add a line about why they love what they do -->
-            [ Add a line about why the team loves what they do ]
-        </p>
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h2 class="fw-bold mb-4 spotlight-heading">Our Story</h2>
+                <p class="fs-5">
+                    {{ company.name }} was built on the idea that home improvement should
+                    be stress-free and straightforward.
+                    <!-- TODO: Ask Breanna for years in business and founder's name -->
+                    [ Years in business — ask Breanna ] years ago,
+                    [ Founder's name — ask Breanna ] started this company with a simple
+                    goal: do great work, treat people fairly, and build lasting
+                    relationships with customers.
+                </p>
+                <p class="fs-5">
+                    Today, that same philosophy drives everything we do. We're proud to be
+                    a local, family-run business that serves Allendale, Grand Haven, and
+                    the surrounding West Michigan communities.
+                </p>
+                <p class="fs-5 fst-italic text-muted">
+                    <!-- TODO: Add a line about why they love what they do -->
+                    [ Add a line about why the team loves what they do ]
+                </p>
+            </div>
+        </div>
     </div>
 </section>
 
 <!-- Section 3: What We Believe -->
 <section class="container py-5">
-    <h2 class="fw-bold mb-4 text-center">What We Believe</h2>
-    <div class="row g-4">
-        <div class="col-md-6 col-lg-4">
+    <h2 class="fw-bold mb-4 text-center display-5">What We Believe</h2>
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
             <h5 class="fw-bold">Quality First</h5>
             <p>We don't cut corners. Every project, big or small, gets our full attention.</p>
         </div>
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-4">
             <h5 class="fw-bold">Clear Communication</h5>
             <p>You'll never be left wondering what's happening. We keep you updated every step of the way.</p>
         </div>
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-4">
             <h5 class="fw-bold">Respect for Your Home</h5>
             <p>We clean up daily, protect your space, and treat your property with care.</p>
         </div>
-        <div class="col-md-6 col-lg-4">
+    </div>
+    <div class="row g-4 text-center mt-1">
+        <div class="col-md-4 offset-md-2">
             <h5 class="fw-bold">Fair Pricing</h5>
             <p>No hidden fees, no surprises. Just honest, reasonable estimates.</p>
         </div>
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-4">
             <h5 class="fw-bold">Family Values</h5>
             <p>This isn't just a business to us. It's our name, our reputation, and our legacy.</p>
         </div>
@@ -129,13 +135,14 @@
 <section class="section-alt py-5">
     <div class="container text-center">
         <h2 class="fw-bold mb-3">Service Area</h2>
-        <p class="fs-5">We proudly serve:</p>
-        <ul class="list-unstyled fs-5">
-            <li>Allendale</li>
-            <li>Grand Haven</li>
+        <p class="fs-5 mb-0">We proudly serve:</p>
+        <div class="service-area-row my-4">
+            <span class="text-end">Allendale</span>
+            <span class="text-brand-accent">&#10022;</span>
+            <span class="text-start">Grand Haven</span>
             <!-- TODO: Ask Breanna about other towns served -->
-        </ul>
-        <p>Don't see your town? Give us a call — we're always happy to talk about your project!</p>
+        </div>
+        <p class="mb-0">Don't see your town? Give us a call — we're always happy to talk about your project!</p>
     </div>
 </section>
 
@@ -143,9 +150,9 @@
 <section class="container py-5 text-center">
     <h2 class="fw-bold mb-3">Ready to get started?</h2>
     <p class="fs-5 mb-4">
-        Call Breanna today at <a href="tel:{{ company.phone }}">{{ company.phone }}</a>
+        Call Breanna today at <a href="tel:{{ company.phone_tel }}">{{ company.phone }}</a>
         or email us at <a href="mailto:{{ company.email }}">{{ company.email }}</a>
     </p>
-    <a href="tel:{{ company.phone }}" class="btn btn-primary btn-lg">Call {{ company.phone }}</a>
+    <a href="tel:{{ company.phone_tel }}" class="btn btn-primary btn-lg">Call {{ company.phone }}</a>
 </section>
 {% endblock %}

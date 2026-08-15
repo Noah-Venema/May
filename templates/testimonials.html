@@ -35,6 +35,17 @@
                 <div class="card-body d-flex flex-column">
                     <p class="fs-2 text-warning mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
                     <blockquote class="blockquote flex-grow-1">
+                        <p class="fs-6">"Very professional and fun to work with!"</p>
+                    </blockquote>
+                    <footer class="blockquote-footer mt-2">Noelle Davis</footer>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <p class="fs-2 text-warning mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                    <blockquote class="blockquote flex-grow-1">
                         <p class="fs-6">
                             "I would recommend May Crew Contracting to anyone. From
                             the first phone call to the follow up phone call after
@@ -51,17 +62,6 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body d-flex flex-column">
-                    <p class="fs-2 text-warning mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-                    <blockquote class="blockquote flex-grow-1">
-                        <p class="fs-6">"Very professional and fun to work with!"</p>
-                    </blockquote>
-                    <footer class="blockquote-footer mt-2">Noelle Davis</footer>
-                </div>
-            </div>
-        </div>
     </div>
 </section>
 
@@ -75,7 +75,7 @@
 <section class="section-hero text-center py-5">
     <div class="container">
         <h2 class="fw-bold mb-3">Ready to join our happy customers?</h2>
-        <a href="tel:{{ company.phone }}" class="btn btn-light btn-lg me-2">Call {{ company.phone }}</a>
+        <a href="tel:{{ company.phone_tel }}" class="btn btn-light btn-lg me-2">Call {{ company.phone }}</a>
         <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg">Contact Us</a>
     </div>
 </section>
