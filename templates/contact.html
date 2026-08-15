@@ -6,15 +6,81 @@
 <section class="bg-secondary bg-gradient text-white text-center py-5">
     <div class="container py-4">
         <h1 class="fw-bold">Contact Us</h1>
+        <p class="lead">We'd love to hear about your project</p>
     </div>
 </section>
 
-<section class="container py-5 text-center">
-    <!-- TODO: Build out full contact form / map in feature/contact-page -->
-    <p class="fs-5">
-        Call {{ company.contact_name }} at
-        <a href="tel:{{ company.phone }}">{{ company.phone }}</a>
-        or email <a href="mailto:{{ company.email }}">{{ company.email }}</a>.
-    </p>
+<section class="container py-5">
+    <div class="row g-5">
+        <!-- Contact info -->
+        <div class="col-md-5">
+            <h2 class="fw-bold mb-3">Get In Touch</h2>
+            <p class="fs-5 mb-4">
+                Reach out any time — {{ company.contact_name }} is happy to
+                answer questions or set up a free estimate.
+            </p>
+            <ul class="list-unstyled fs-5">
+                <li class="mb-3">
+                    <strong>Phone:</strong>
+                    <a href="tel:{{ company.phone }}">{{ company.phone }}</a>
+                </li>
+                <li class="mb-3">
+                    <strong>Email:</strong>
+                    <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+                </li>
+                <li class="mb-3">
+                    <strong>Location:</strong> {{ company.location }}
+                </li>
+                <li class="mb-3">
+                    <strong>Serving:</strong> {{ company.serves }}
+                </li>
+            </ul>
+        </div>
+
+        <!-- Contact form (opens the user's email client via mailto:) -->
+        <div class="col-md-7">
+            <form id="contact-form">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Your Email</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Phone (optional)</label>
+                    <input type="tel" class="form-control" id="phone">
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Tell us about your project</label>
+                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+            </form>
+        </div>
+    </div>
 </section>
+
+<script>
+    // No backend required: builds a mailto: link from the form fields and
+    // opens the user's own email client to send it directly to the company.
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const message = document.getElementById('message').value;
+
+        const subject = encodeURIComponent('New inquiry from ' + name);
+        const body = encodeURIComponent(
+            'Name: ' + name + '\n' +
+            'Email: ' + email + '\n' +
+            'Phone: ' + (phone || 'N/A') + '\n\n' +
+            'Message:\n' + message
+        );
+
+        window.location.href = 'mailto:{{ company.email }}?subject=' + subject + '&body=' + body;
+    });
+</script>
 {% endblock %}
