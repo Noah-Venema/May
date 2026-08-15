@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Pay Invoice · {{ company.name }}{% endblock %}
+
+{% block content %}
+<section class="bg-secondary bg-gradient text-white text-center py-5">
+    <div class="container py-4">
+        <h1 class="fw-bold">Pay Your Invoice</h1>
+        <p class="lead">Secure, easy online payments — coming soon</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <h2 class="fw-bold mb-3">Online Payment</h2>
+                    <p class="fs-5 text-muted mb-4">
+                        Online invoice payment isn't set up yet. Once
+                        {{ company.name }} connects a payment processor (such
+                        as Stripe), you'll be able to securely pay your
+                        invoice right here.
+                    </p>
+
+                    <!--
+                        PLACEHOLDER: Real payment integration goes here once
+                        the business provides processor credentials (e.g.
+                        Stripe publishable/secret keys). This button is
+                        intentionally disabled — no payment backend is
+                        connected yet.
+                    -->
+                    <button class="btn btn-primary btn-lg disabled" disabled>
+                        Pay Now (Coming Soon)
+                    </button>
+
+                    <hr class="my-4">
+
+                    <p class="mb-1">In the meantime, you can settle your invoice by:</p>
+                    <ul class="list-unstyled fs-5">
+                        <li class="mb-2">
+                            📞 Calling <a href="tel:{{ company.phone }}">{{ company.phone }}</a>
+                        </li>
+                        <li>
+                            ✉️ Emailing <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
