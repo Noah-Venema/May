@@ -45,9 +45,9 @@
                 <p class="fs-5">
                     {{ company.name }} was built on the idea that home improvement should
                     be stress-free and straightforward.
-                    <!-- TODO: Ask Breanna for years in business and founder's name -->
-                    [ Years in business — ask Breanna ] years ago,
-                    [ Founder's name — ask Breanna ] started this company with a simple
+                    <!-- TODO: Ask Breanna for years in business -->
+                    {{ company.founder }} started this company
+                    [ Years in business — ask Breanna ] years ago with a simple
                     goal: do great work, treat people fairly, and build lasting
                     relationships with customers.
                 </p>
@@ -113,7 +113,19 @@
 <!-- Section 5: Meet the Team -->
 <section class="container py-5">
     <h2 class="fw-bold mb-4 text-center">Meet the Team</h2>
-    <div class="row justify-content-center">
+    <div class="row justify-content-center g-4">
+        <div class="col-md-4 text-center">
+            <div class="ratio ratio-1x1 photo-spot rounded-circle d-flex align-items-center justify-content-center mb-3 mx-auto" style="max-width: 200px;">
+                <!-- TODO: Add team photo -->
+                <span>[ Photo ]</span>
+            </div>
+            <h5 class="fw-bold mb-0">{{ company.founder }}</h5>
+            <p class="text-muted">Founder</p>
+            <p class="mb-0">
+                {{ company.founder }} founded {{ company.name }} and leads every
+                project from start to finish.
+            </p>
+        </div>
         <div class="col-md-4 text-center">
             <div class="ratio ratio-1x1 photo-spot rounded-circle d-flex align-items-center justify-content-center mb-3 mx-auto" style="max-width: 200px;">
                 <!-- TODO: Add team photo -->

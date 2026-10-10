@@ -8,10 +8,11 @@ COMPANY = {
     "subtagline": "Building Futures Together",
     "location": "Allendale, MI",
     "serves": "Allendale, Grand Haven, and surrounding areas",
-    "phone": "(616) 295-3721",
-    "phone_tel": "+16162953721",  # clean, dialable format for tel: links
+    "phone": "(616) 430-4452",
+    "phone_tel": "+16164304452",  # clean, dialable format for tel: links
     "email": "maycrew20@gmail.com",
     "contact_name": "Breanna",
+    "founder": "Josh May",
 }
 
 
