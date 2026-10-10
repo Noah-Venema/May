@@ -45,9 +45,9 @@
                 <p class="fs-5">
                     {{ company.name }} was built on the idea that home improvement should
                     be stress-free and straightforward.
-                    <!-- TODO: Ask Breanna for years in business and founder's name -->
-                    [ Years in business — ask Breanna ] years ago,
-                    [ Founder's name — ask Breanna ] started this company with a simple
+                    <!-- TODO: Ask Breanna for years in business -->
+                    {{ company.founder }} started this company
+                    [ Years in business — ask Breanna ] years ago with a simple
                     goal: do great work, treat people fairly, and build lasting
                     relationships with customers.
                 </p>
@@ -113,18 +113,40 @@
 <!-- Section 5: Meet the Team -->
 <section class="container py-5">
     <h2 class="fw-bold mb-4 text-center">Meet the Team</h2>
-    <div class="row justify-content-center">
+    <div class="row justify-content-center g-4">
         <div class="col-md-4 text-center">
-            <div class="ratio ratio-1x1 photo-spot rounded-circle d-flex align-items-center justify-content-center mb-3 mx-auto" style="max-width: 200px;">
-                <!-- TODO: Add team photo -->
-                <span>[ Photo ]</span>
-            </div>
-            <h5 class="fw-bold mb-0">Breanna</h5>
-            <!-- TODO: Ask Breanna for role/title -->
-            <p class="text-muted">[ Role / title — ask Breanna ]</p>
+            <img src="{{ url_for('static', filename='img/team/josh.jpeg') }}"
+                 alt="{{ company.founder }}"
+                 class="rounded-circle mb-3 mx-auto d-block"
+                 style="width: 200px; height: 200px; object-fit: cover;">
+            <h5 class="fw-bold mb-0">{{ company.founder }}</h5>
+            <p class="text-muted">Founder</p>
             <p class="mb-0">
-                Breanna is the friendly voice on the phone and makes sure every
-                project runs smoothly.
+                Josh has been around so long that he remembers when houses
+                came with assembly instructions written on stone tablets. As
+                the founder of May Crew Contracting, he leads every project
+                from start to finish with centuries of experience, questionable
+                dad jokes and an uncanny ability to find something that he must
+                blame on his dementia. If it can be built or dramatically
+                sighed at, Josh is your guy.
+            </p>
+        </div>
+        <div class="col-md-4 text-center">
+            <img src="{{ url_for('static', filename='img/team/breanna.jpeg') }}"
+                 alt="Breanna"
+                 class="rounded-circle mb-3 mx-auto d-block"
+                 style="width: 200px; height: 200px; object-fit: cover;">
+            <h5 class="fw-bold mb-0">Breanna</h5>
+            <p class="text-muted">Worst Gamer Alive (Office Manager)</p>
+            <p class="mb-0">
+                Breanna may be the shortest human alive, but don't let that
+                fool you. She runs this joint with the organizational skills
+                of a NASA launch director and the patience of a kindergarten
+                teacher on a field trip. She's the friendly voice you hear on
+                the phone, the mastermind keeping our projects on track and
+                living proof that you can be terrible at video games and
+                still carry the team. Please don't ask her to play Mario Kart.
+                We have a reputation to protect.
             </p>
         </div>
         <!-- TODO: Ask Breanna if she wants to include other team members -->
