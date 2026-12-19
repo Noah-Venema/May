@@ -28,3 +28,16 @@ Open http://127.0.0.1:5001
 
 - `main` is always stable.
 - New pages/features are built on `feature/<name>` branches and merged via PR.
+
+## Admin page
+
+Visit http://127.0.0.1:5001/admin to edit business info, About page text, and
+payment information. The first time, you'll be asked to create a password
+(only possible from the same computer). To set/reset it from a terminal:
+
+```bash
+flask --app app set-admin-password
+```
+
+Edits are saved in `instance/site.db` (not committed). Before hosting behind a
+proxy, set the admin password with the command above and set `SECRET_KEY`.
