@@ -12,56 +12,19 @@
 
 <section class="container py-5">
     <div class="row g-4">
+        {% for tm in content.testimonials %}
         <div class="col-md-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body d-flex flex-column">
-                    <p class="fs-2 text-warning mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                    <p class="fs-2 text-warning mb-2">{{ '&#9733;'|safe * tm.rating }}</p>
                     <blockquote class="blockquote flex-grow-1">
-                        <p class="fs-6">
-                            "May Crew came out and painted five rooms at my home in
-                            Grand Haven. They were very professional, timely and at
-                            a reasonable price. They cleaned up every day before
-                            leaving and kept me informed on what was going on. I
-                            found out they also do handyman jobs. I will be calling
-                            them back for all of those!"
-                        </p>
+                        <p class="fs-6" style="white-space: pre-line;">"{{ tm.quote }}"</p>
                     </blockquote>
-                    <footer class="blockquote-footer mt-2">Brenda Adams</footer>
+                    <footer class="blockquote-footer mt-2">{{ tm.author }}</footer>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body d-flex flex-column">
-                    <p class="fs-2 text-warning mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-                    <blockquote class="blockquote flex-grow-1">
-                        <p class="fs-6">"Very professional and fun to work with!"</p>
-                    </blockquote>
-                    <footer class="blockquote-footer mt-2">Noelle Davis</footer>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body d-flex flex-column">
-                    <p class="fs-2 text-warning mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-                    <blockquote class="blockquote flex-grow-1">
-                        <p class="fs-6">
-                            "I would recommend May Crew Contracting to anyone. From
-                            the first phone call to the follow up phone call after
-                            the work was completed, they were very professional.
-                            Love the fact that this is a family business. Very
-                            understanding of what we wanted done, moved and
-                            replaced all the furniture in each room. They continued
-                            working until everything was completed then did a walk
-                            through with us before leaving to make sure we were OK
-                            with the job."
-                        </p>
-                    </blockquote>
-                    <footer class="blockquote-footer mt-2">Lillian Overton</footer>
-                </div>
-            </div>
-        </div>
+        {% endfor %}
     </div>
 </section>
 

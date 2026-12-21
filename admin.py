@@ -96,7 +96,21 @@ def get_db():
             "id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, "
             "role TEXT NOT NULL DEFAULT '', bio TEXT NOT NULL DEFAULT '', "
             "photo TEXT, position INTEGER NOT NULL DEFAULT 0)")
+        g.site_db.execute(
+            "CREATE TABLE IF NOT EXISTS services ("
+            "id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, "
+            "short_name TEXT NOT NULL DEFAULT '', icon TEXT NOT NULL "
+            "DEFAULT 'bi-tools', description TEXT NOT NULL DEFAULT '', "
+            "photo TEXT, position INTEGER NOT NULL DEFAULT 0)")
+        g.site_db.execute(
+            "CREATE TABLE IF NOT EXISTS testimonials ("
+            "id INTEGER PRIMARY KEY AUTOINCREMENT, author TEXT NOT NULL, "
+            "quote TEXT NOT NULL, rating INTEGER NOT NULL DEFAULT 5, "
+            "featured INTEGER NOT NULL DEFAULT 0, "
+            "position INTEGER NOT NULL DEFAULT 0)")
         _seed_team(g.site_db)
+        _seed_services(g.site_db)
+        _seed_testimonials(g.site_db)
     return g.site_db
 
 
@@ -127,6 +141,75 @@ def _seed_team(db):
         db.execute("INSERT INTO team_members(name,role,bio,photo,position) "
                    "VALUES(?,?,?,?,?)", (name, role, bio, "static:" + photo, i))
     db.execute("INSERT INTO settings(key,value) VALUES('team_seeded','1')")
+    db.commit()
+
+
+ICONS = [("bi-house-gear", "House"), ("bi-tools", "Tools"),
+         ("bi-bricks", "Bricks"), ("bi-brush", "Paint brush"),
+         ("bi-wrench-adjustable", "Wrench"), ("bi-hammer", "Hammer"),
+         ("bi-lightning-charge", "Electrical"), ("bi-droplet", "Plumbing"),
+         ("bi-tree", "Outdoor"), ("bi-door-open", "Doors"),
+         ("bi-window", "Windows"), ("bi-grid-3x3", "Flooring"),
+         ("bi-thermometer-half", "Heating/cooling"), ("bi-trash", "Cleanup")]
+ICON_VALUES = {i for i, _ in ICONS}
+
+SEED_SERVICES = [
+    ("Home Construction", "Construction", "bi-house-gear",
+     "From ground-up builds to major additions, we bring your vision to life "
+     "with quality craftsmanship and attention to detail every step of the "
+     "way."),
+    ("Repairs", "Repairs", "bi-tools",
+     "Whether it's storm damage, wear and tear, or an unexpected issue, we "
+     "handle repairs quickly and correctly so your home stays safe and "
+     "sound."),
+    ("Drywall Installation & Finishing", "Drywall", "bi-bricks",
+     "Clean, smooth, professional-grade drywall work — from full "
+     "installations to seamless patch-and-finish repairs."),
+    ("Painting", "Painting", "bi-brush",
+     "Interior and exterior painting done right — with careful prep, clean "
+     "lines, and daily cleanup so your space stays livable throughout the "
+     "job."),
+    ("Handyman Jobs", "Handyman", "bi-wrench-adjustable",
+     "No job too small — from fixing a squeaky door to tackling your to-do "
+     "list, we're happy to help keep your home running smoothly."),
+]
+
+SEED_TESTIMONIALS = [
+    ("Brenda Adams",
+     "May Crew came out and painted five rooms at my home in Grand Haven. "
+     "They were very professional, timely and at a reasonable price. They "
+     "cleaned up every day before leaving and kept me informed on what was "
+     "going on. I found out they also do handyman jobs. I will be calling "
+     "them back for all of those!", 1),
+    ("Noelle Davis", "Very professional and fun to work with!", 0),
+    ("Lillian Overton",
+     "I would recommend May Crew Contracting to anyone. From the first phone "
+     "call to the follow up phone call after the work was completed, they "
+     "were very professional. Love the fact that this is a family business. "
+     "Very understanding of what we wanted done, moved and replaced all the "
+     "furniture in each room. They continued working until everything was "
+     "completed then did a walk through with us before leaving to make sure "
+     "we were OK with the job.", 0),
+]
+
+
+def _seed_services(db):
+    if db.execute("SELECT 1 FROM settings WHERE key='services_seeded'").fetchone():
+        return
+    for i, (title, short, icon, desc) in enumerate(SEED_SERVICES):
+        db.execute("INSERT INTO services(title,short_name,icon,description,"
+                   "position) VALUES(?,?,?,?,?)", (title, short, icon, desc, i))
+    db.execute("INSERT INTO settings(key,value) VALUES('services_seeded','1')")
+    db.commit()
+
+
+def _seed_testimonials(db):
+    if db.execute("SELECT 1 FROM settings WHERE key='testimonials_seeded'").fetchone():
+        return
+    for i, (author, quote, featured) in enumerate(SEED_TESTIMONIALS):
+        db.execute("INSERT INTO testimonials(author,quote,featured,position) "
+                   "VALUES(?,?,?,?)", (author, quote, featured, i))
+    db.execute("INSERT INTO settings(key,value) VALUES('testimonials_seeded','1')")
     db.commit()
 
 
@@ -166,12 +249,12 @@ def paragraphs(text):
     return [p.strip() for p in re.split(r"\n\s*\n", text or "") if p.strip()]
 
 
-def photo_url(photo):
+def photo_url(photo, kind="team"):
     if not photo:
         return None
     if photo.startswith("static:"):
         return url_for("static", filename="img/team/" + photo[7:])
-    return url_for("static", filename="uploads/team/" + photo)
+    return url_for("static", filename=f"uploads/{kind}/" + photo)
 
 
 def team_list():
@@ -183,6 +266,23 @@ def team_list():
              "initial": (r[1][:1] or "?").upper()} for r in rows]
 
 
+def services_list():
+    rows = get_db().execute(
+        "SELECT id,title,short_name,icon,description,photo FROM services "
+        "ORDER BY position, id").fetchall()
+    return [{"id": r[0], "title": r[1], "short_name": r[2] or r[1],
+             "icon": r[3], "description": r[4], "photo": r[5],
+             "photo_url": photo_url(r[5], "services")} for r in rows]
+
+
+def testimonials_list():
+    rows = get_db().execute(
+        "SELECT id,author,quote,rating,featured FROM testimonials "
+        "ORDER BY position, id").fetchall()
+    return [{"id": r[0], "author": r[1], "quote": r[2], "rating": r[3],
+             "featured": bool(r[4])} for r in rows]
+
+
 def load_content():
     c = {}
     name = get_setting("company.name") or "May Crew Contracting"
@@ -192,6 +292,10 @@ def load_content():
             val = DEFAULT_CONTENT[key].replace("{name}", name)
         c[key] = val
     c["team"] = team_list()
+    c["services"] = services_list()
+    c["testimonials"] = testimonials_list()
+    feat = [t for t in c["testimonials"] if t["featured"]]
+    c["featured_testimonial"] = (feat or c["testimonials"] or [None])[0]
     c["about_who_paragraphs"] = paragraphs(c["about_who"])
     c["about_story_paragraphs"] = paragraphs(c["about_story"])
     c["payment_method_list"] = [
@@ -406,21 +510,21 @@ def _image_ext(data):
     return None
 
 
-def _upload_dir():
-    path = os.path.join(current_app.static_folder, "uploads", "team")
+def _upload_dir(kind="team"):
+    path = os.path.join(current_app.static_folder, "uploads", kind)
     os.makedirs(path, exist_ok=True)
     return path
 
 
-def _remove_photo(photo):
+def _remove_photo(photo, kind="team"):
     if photo and not photo.startswith("static:"):
         try:
-            os.remove(os.path.join(_upload_dir(), os.path.basename(photo)))
+            os.remove(os.path.join(_upload_dir(kind), os.path.basename(photo)))
         except OSError:
             pass
 
 
-def _save_photo(file):
+def _save_photo(file, kind="team"):
     """Return (filename, error). filename None means no new photo."""
     if not file or not file.filename:
         return None, None
@@ -431,7 +535,7 @@ def _save_photo(file):
     if not ext:
         return None, "Photo must be a JPG, PNG or WebP image."
     name = secrets.token_hex(12) + "." + ext
-    with open(os.path.join(_upload_dir(), name), "wb") as f:
+    with open(os.path.join(_upload_dir(kind), name), "wb") as f:
         f.write(data)
     return name, None
 
@@ -514,3 +618,144 @@ def team_delete(member_id):
     db.commit()
     flash("Team member removed.", "success")
     return redirect(url_for("admin.team"))
+
+
+# ---------- services ----------
+def _clean(field, limit):
+    return " ".join(request.form.get(field, "").split())[:limit]
+
+
+@admin_bp.route("/services")
+@login_required
+def services():
+    return render_template("admin/services.html", items=services_list(),
+                           icons=ICONS)
+
+
+@admin_bp.route("/services/save", methods=["POST"])
+@login_required
+def service_save():
+    check_csrf()
+    db = get_db()
+    item_id = request.form.get("id", type=int)
+    title = _clean("title", 120)
+    short = _clean("short_name", 40)
+    icon = request.form.get("icon", "")
+    icon = icon if icon in ICON_VALUES else "bi-tools"
+    desc = request.form.get("description", "").replace("\r\n", "\n").strip()[:2000]
+    position = request.form.get("position", type=int, default=0)
+    if not title:
+        flash("A service needs a title.", "danger")
+        return redirect(url_for("admin.services"))
+    row = None
+    if item_id:
+        row = db.execute("SELECT photo FROM services WHERE id=?",
+                         (item_id,)).fetchone()
+        if not row:
+            abort(404)
+    elif db.execute("SELECT COUNT(*) FROM services").fetchone()[0] >= 30:
+        flash("Services are limited to 30.", "danger")
+        return redirect(url_for("admin.services"))
+    photo, err = _save_photo(request.files.get("photo"), "services")
+    if err:
+        flash(err, "danger")
+        return redirect(url_for("admin.services"))
+    if item_id:
+        if photo:
+            _remove_photo(row[0], "services")
+            db.execute("UPDATE services SET photo=? WHERE id=?",
+                       (photo, item_id))
+        db.execute("UPDATE services SET title=?,short_name=?,icon=?,"
+                   "description=?,position=? WHERE id=?",
+                   (title, short, icon, desc, position, item_id))
+    else:
+        db.execute("INSERT INTO services(title,short_name,icon,description,"
+                   "photo,position) VALUES(?,?,?,?,?,?)",
+                   (title, short, icon, desc, photo, position))
+    db.commit()
+    flash(f"Saved {title}.", "success")
+    return redirect(url_for("admin.services"))
+
+
+@admin_bp.route("/services/<int:item_id>/remove-photo", methods=["POST"])
+@login_required
+def service_remove_photo(item_id):
+    check_csrf()
+    db = get_db()
+    row = db.execute("SELECT photo FROM services WHERE id=?",
+                     (item_id,)).fetchone()
+    if not row:
+        abort(404)
+    _remove_photo(row[0], "services")
+    db.execute("UPDATE services SET photo=NULL WHERE id=?", (item_id,))
+    db.commit()
+    flash("Photo removed.", "success")
+    return redirect(url_for("admin.services"))
+
+
+@admin_bp.route("/services/<int:item_id>/delete", methods=["POST"])
+@login_required
+def service_delete(item_id):
+    check_csrf()
+    db = get_db()
+    row = db.execute("SELECT photo FROM services WHERE id=?",
+                     (item_id,)).fetchone()
+    if not row:
+        abort(404)
+    _remove_photo(row[0], "services")
+    db.execute("DELETE FROM services WHERE id=?", (item_id,))
+    db.commit()
+    flash("Service removed.", "success")
+    return redirect(url_for("admin.services"))
+
+
+# ---------- testimonials ----------
+@admin_bp.route("/testimonials")
+@login_required
+def testimonials():
+    return render_template("admin/testimonials.html",
+                           items=testimonials_list())
+
+
+@admin_bp.route("/testimonials/save", methods=["POST"])
+@login_required
+def testimonial_save():
+    check_csrf()
+    db = get_db()
+    item_id = request.form.get("id", type=int)
+    author = _clean("author", 100)
+    quote = request.form.get("quote", "").replace("\r\n", "\n").strip()[:3000]
+    rating = min(5, max(1, request.form.get("rating", type=int, default=5)))
+    featured = 1 if request.form.get("featured") else 0
+    position = request.form.get("position", type=int, default=0)
+    if not author or not quote:
+        flash("A testimonial needs a name and a quote.", "danger")
+        return redirect(url_for("admin.testimonials"))
+    if item_id:
+        if not db.execute("SELECT 1 FROM testimonials WHERE id=?",
+                          (item_id,)).fetchone():
+            abort(404)
+        db.execute("UPDATE testimonials SET author=?,quote=?,rating=?,"
+                   "featured=?,position=? WHERE id=?",
+                   (author, quote, rating, featured, position, item_id))
+    else:
+        if db.execute("SELECT COUNT(*) FROM testimonials").fetchone()[0] >= 100:
+            flash("Testimonials are limited to 100.", "danger")
+            return redirect(url_for("admin.testimonials"))
+        db.execute("INSERT INTO testimonials(author,quote,rating,featured,"
+                   "position) VALUES(?,?,?,?,?)",
+                   (author, quote, rating, featured, position))
+    db.commit()
+    flash(f"Saved testimonial from {author}.", "success")
+    return redirect(url_for("admin.testimonials"))
+
+
+@admin_bp.route("/testimonials/<int:item_id>/delete", methods=["POST"])
+@login_required
+def testimonial_delete(item_id):
+    check_csrf()
+    db = get_db()
+    db.execute("DELETE FROM testimonials WHERE id=?", (item_id,))
+    db.commit()
+    flash("Testimonial removed.", "success")
+    return redirect(url_for("admin.testimonials"))
