@@ -321,6 +321,8 @@ def init_admin(app):
     app.config["SECRET_KEY"] = secret
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    app.config["SESSION_COOKIE_SECURE"] = os.environ.get(
+        "SESSION_COOKIE_SECURE") == "1"
     app.config["PERMANENT_SESSION_LIFETIME"] = 8 * 3600
 
     @app.teardown_appcontext
@@ -410,7 +412,8 @@ def setup():
     """First-time password creation, only from the same computer."""
     if get_setting("admin_password_hash"):
         return redirect(url_for("admin.login"))
-    if request.remote_addr not in ("127.0.0.1", "::1"):
+    proxied = "X-Forwarded-For" in request.headers
+    if proxied or request.remote_addr not in ("127.0.0.1", "::1"):
         abort(403, "Run `flask --app app set-admin-password` on the server.")
     if request.method == "POST":
         check_csrf()
