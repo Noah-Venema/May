@@ -91,7 +91,43 @@ def get_db():
         g.site_db.execute(
             "CREATE TABLE IF NOT EXISTS settings "
             "(key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+        g.site_db.execute(
+            "CREATE TABLE IF NOT EXISTS team_members ("
+            "id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, "
+            "role TEXT NOT NULL DEFAULT '', bio TEXT NOT NULL DEFAULT '', "
+            "photo TEXT, position INTEGER NOT NULL DEFAULT 0)")
+        _seed_team(g.site_db)
     return g.site_db
+
+
+SEED_TEAM = [
+    ("Josh May", "Founder", "josh.jpeg",
+     "Josh has been around so long that he remembers when houses came with "
+     "assembly instructions written on stone tablets. As the founder of May "
+     "Crew Contracting, he leads every project from start to finish with "
+     "centuries of experience, questionable dad jokes and an uncanny ability "
+     "to find something that he must blame on his dementia. If it can be "
+     "built or dramatically sighed at, Josh is your guy."),
+    ("Breanna", "Worst Gamer Alive (Office Manager)", "breanna.jpeg",
+     "Breanna may be the shortest human alive, but don't let that fool you. "
+     "She runs this joint with the organizational skills of a NASA launch "
+     "director and the patience of a kindergarten teacher on a field trip. "
+     "She's the friendly voice you hear on the phone, the mastermind keeping "
+     "our projects on track and living proof that you can be terrible at "
+     "video games and still carry the team. Please don't ask her to play "
+     "Mario Kart. We have a reputation to protect."),
+]
+
+
+def _seed_team(db):
+    """Copy the original hard-coded team into the DB the first time only."""
+    if db.execute("SELECT 1 FROM settings WHERE key='team_seeded'").fetchone():
+        return
+    for i, (name, role, photo, bio) in enumerate(SEED_TEAM):
+        db.execute("INSERT INTO team_members(name,role,bio,photo,position) "
+                   "VALUES(?,?,?,?,?)", (name, role, bio, "static:" + photo, i))
+    db.execute("INSERT INTO settings(key,value) VALUES('team_seeded','1')")
+    db.commit()
 
 
 def get_setting(key, default=None):
@@ -130,6 +166,23 @@ def paragraphs(text):
     return [p.strip() for p in re.split(r"\n\s*\n", text or "") if p.strip()]
 
 
+def photo_url(photo):
+    if not photo:
+        return None
+    if photo.startswith("static:"):
+        return url_for("static", filename="img/team/" + photo[7:])
+    return url_for("static", filename="uploads/team/" + photo)
+
+
+def team_list():
+    rows = get_db().execute(
+        "SELECT id,name,role,bio,photo FROM team_members "
+        "ORDER BY position, id").fetchall()
+    return [{"id": r[0], "name": r[1], "role": r[2], "bio": r[3],
+             "photo": r[4], "photo_url": photo_url(r[4]),
+             "initial": (r[1][:1] or "?").upper()} for r in rows]
+
+
 def load_content():
     c = {}
     name = get_setting("company.name") or "May Crew Contracting"
@@ -138,6 +191,7 @@ def load_content():
         if val is None:
             val = DEFAULT_CONTENT[key].replace("{name}", name)
         c[key] = val
+    c["team"] = team_list()
     c["about_who_paragraphs"] = paragraphs(c["about_who"])
     c["about_story_paragraphs"] = paragraphs(c["about_story"])
     c["payment_method_list"] = [
@@ -336,3 +390,127 @@ def password():
             flash("Password changed.", "success")
             return redirect(url_for("admin.dashboard"))
     return render_template("admin/password.html")
+
+
+# ---------- team members ----------
+IMAGE_TYPES = {b"\xff\xd8\xff": "jpg", b"\x89PNG\r\n\x1a\n": "png"}
+MAX_PHOTO = 5 * 1024 * 1024
+
+
+def _image_ext(data):
+    for magic, ext in IMAGE_TYPES.items():
+        if data.startswith(magic):
+            return ext
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "webp"
+    return None
+
+
+def _upload_dir():
+    path = os.path.join(current_app.static_folder, "uploads", "team")
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
+def _remove_photo(photo):
+    if photo and not photo.startswith("static:"):
+        try:
+            os.remove(os.path.join(_upload_dir(), os.path.basename(photo)))
+        except OSError:
+            pass
+
+
+def _save_photo(file):
+    """Return (filename, error). filename None means no new photo."""
+    if not file or not file.filename:
+        return None, None
+    data = file.read(MAX_PHOTO + 1)
+    if len(data) > MAX_PHOTO:
+        return None, "Photo must be under 5 MB."
+    ext = _image_ext(data)
+    if not ext:
+        return None, "Photo must be a JPG, PNG or WebP image."
+    name = secrets.token_hex(12) + "." + ext
+    with open(os.path.join(_upload_dir(), name), "wb") as f:
+        f.write(data)
+    return name, None
+
+
+@admin_bp.route("/team", methods=["GET"])
+@login_required
+def team():
+    return render_template("admin/team.html", members=team_list())
+
+
+@admin_bp.route("/team/save", methods=["POST"])
+@login_required
+def team_save():
+    check_csrf()
+    db = get_db()
+    member_id = request.form.get("id", type=int)
+    name = " ".join(request.form.get("name", "").split())[:100]
+    role = " ".join(request.form.get("role", "").split())[:150]
+    bio = request.form.get("bio", "").replace("\r\n", "\n").strip()[:2000]
+    position = request.form.get("position", type=int, default=0)
+    if not name:
+        flash("A team member needs a name.", "danger")
+        return redirect(url_for("admin.team"))
+    row = None
+    if member_id:
+        row = db.execute("SELECT photo FROM team_members WHERE id=?",
+                         (member_id,)).fetchone()
+        if not row:
+            abort(404)
+    photo, err = _save_photo(request.files.get("photo"))
+    if err:
+        flash(err, "danger")
+        return redirect(url_for("admin.team"))
+    if member_id:
+        if photo:
+            _remove_photo(row[0])
+            db.execute("UPDATE team_members SET photo=? WHERE id=?",
+                       (photo, member_id))
+        db.execute("UPDATE team_members SET name=?,role=?,bio=?,position=? "
+                   "WHERE id=?", (name, role, bio, position, member_id))
+    else:
+        count = db.execute("SELECT COUNT(*) FROM team_members").fetchone()[0]
+        if count >= 30:
+            flash("Team is limited to 30 members.", "danger")
+            return redirect(url_for("admin.team"))
+        db.execute("INSERT INTO team_members(name,role,bio,photo,position) "
+                   "VALUES(?,?,?,?,?)", (name, role, bio, photo, position))
+    db.commit()
+    flash(f"Saved {name}.", "success")
+    return redirect(url_for("admin.team"))
+
+
+@admin_bp.route("/team/<int:member_id>/remove-photo", methods=["POST"])
+@login_required
+def team_remove_photo(member_id):
+    check_csrf()
+    db = get_db()
+    row = db.execute("SELECT photo FROM team_members WHERE id=?",
+                     (member_id,)).fetchone()
+    if not row:
+        abort(404)
+    _remove_photo(row[0])
+    db.execute("UPDATE team_members SET photo=NULL WHERE id=?", (member_id,))
+    db.commit()
+    flash("Photo removed.", "success")
+    return redirect(url_for("admin.team"))
+
+
+@admin_bp.route("/team/<int:member_id>/delete", methods=["POST"])
+@login_required
+def team_delete(member_id):
+    check_csrf()
+    db = get_db()
+    row = db.execute("SELECT photo FROM team_members WHERE id=?",
+                     (member_id,)).fetchone()
+    if not row:
+        abort(404)
+    _remove_photo(row[0])
+    db.execute("DELETE FROM team_members WHERE id=?", (member_id,))
+    db.commit()
+    flash("Team member removed.", "success")
+    return redirect(url_for("admin.team"))

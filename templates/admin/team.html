@@ -1,0 +1,77 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold mb-0">Edit Team</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.dashboard') }}">Back to site text</a>
+</div>
+<p class="text-muted">Members appear on the About page in order of the "Order" number (smallest first).</p>
+
+{% for m in members %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="post" action="{{ url_for('admin.team_save') }}" enctype="multipart/form-data">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <input type="hidden" name="id" value="{{ m.id }}">
+            <div class="row g-3">
+                <div class="col-md-3 text-center">
+                    {% if m.photo_url %}
+                    <img src="{{ m.photo_url }}" alt="" class="rounded-circle mb-2" style="width:110px;height:110px;object-fit:cover;">
+                    {% else %}
+                    <div class="rounded-circle mb-2 mx-auto d-flex align-items-center justify-content-center bg-secondary text-white fs-1" style="width:110px;height:110px;">{{ m.initial }}</div>
+                    {% endif %}
+                    <input class="form-control form-control-sm" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+                </div>
+                <div class="col-md-9">
+                    <div class="row g-2 mb-2">
+                        <div class="col-sm-5"><label class="form-label fw-bold">Name</label>
+                            <input class="form-control" name="name" maxlength="100" value="{{ m.name }}" required></div>
+                        <div class="col-sm-5"><label class="form-label fw-bold">Title / role</label>
+                            <input class="form-control" name="role" maxlength="150" value="{{ m.role }}"></div>
+                        <div class="col-sm-2"><label class="form-label fw-bold">Order</label>
+                            <input class="form-control" type="number" name="position" value="{{ loop.index0 }}"></div>
+                    </div>
+                    <label class="form-label fw-bold">Bio</label>
+                    <textarea class="form-control mb-3" name="bio" rows="5" maxlength="2000">{{ m.bio }}</textarea>
+                    <button class="btn btn-primary">Save</button>
+                </div>
+            </div>
+        </form>
+        <div class="d-flex gap-2 mt-2 justify-content-end">
+            {% if m.photo %}
+            <form method="post" action="{{ url_for('admin.team_remove_photo', member_id=m.id) }}">
+                <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                <button class="btn btn-outline-secondary btn-sm">Remove photo</button>
+            </form>
+            {% endif %}
+            <form method="post" action="{{ url_for('admin.team_delete', member_id=m.id) }}"
+                  onsubmit="return confirm('Remove {{ m.name|e }} from the team?');">
+                <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                <button class="btn btn-outline-danger btn-sm">Delete member</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<div class="card shadow-sm mb-4 border-primary">
+    <div class="card-header fw-bold">Add a team member</div>
+    <div class="card-body">
+        <form method="post" action="{{ url_for('admin.team_save') }}" enctype="multipart/form-data">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <div class="row g-2 mb-2">
+                <div class="col-sm-5"><label class="form-label fw-bold">Name</label>
+                    <input class="form-control" name="name" maxlength="100" required></div>
+                <div class="col-sm-5"><label class="form-label fw-bold">Title / role</label>
+                    <input class="form-control" name="role" maxlength="150"></div>
+                <div class="col-sm-2"><label class="form-label fw-bold">Order</label>
+                    <input class="form-control" type="number" name="position" value="{{ members|length }}"></div>
+            </div>
+            <label class="form-label fw-bold">Bio</label>
+            <textarea class="form-control mb-3" name="bio" rows="4" maxlength="2000"></textarea>
+            <label class="form-label fw-bold">Photo (JPG, PNG or WebP, up to 5 MB)</label>
+            <input class="form-control mb-3" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+            <button class="btn btn-primary">Add member</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
