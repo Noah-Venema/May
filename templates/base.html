@@ -36,7 +36,14 @@
     <footer class="footer-theme text-light text-center py-4">
         <div class="container">
             <p class="mb-1">{{ company.name }} &middot; {{ company.location }}</p>
-            <p class="mb-0">{{ company.phone }} &middot; {{ company.email }}</p>
+            <p class="mb-1">{{ company.phone }} &middot; {{ company.email }}</p>
+            <p class="mb-0 small">
+                {% if session.get('admin') %}
+                <a class="text-light" href="{{ url_for('admin.dashboard') }}">Edit site</a>
+                {% else %}
+                <a class="text-light opacity-75" href="{{ url_for('admin.login') }}">Admin login</a>
+                {% endif %}
+            </p>
         </div>
     </footer>
 
