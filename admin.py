@@ -197,7 +197,8 @@ def csrf_token():
 def check_csrf():
     sent = request.form.get("csrf", "")
     if not hmac.compare_digest(sent, session.get("csrf", "")):
-        abort(400)
+        flash("That page expired. Please try again.", "warning")
+        abort(redirect(request.url))
 
 
 def login_required(view):
