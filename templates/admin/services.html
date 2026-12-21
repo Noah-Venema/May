@@ -1,0 +1,66 @@
+{% extends "admin/base.html" %}
+{% macro fields(s, idx) %}
+<div class="row g-2 mb-2">
+    <div class="col-sm-6"><label class="form-label fw-bold">Title</label>
+        <input class="form-control" name="title" maxlength="120" value="{{ s.title if s else '' }}" required></div>
+    <div class="col-sm-3"><label class="form-label fw-bold">Short name <span class="fw-normal text-muted">(home page)</span></label>
+        <input class="form-control" name="short_name" maxlength="40" value="{{ s.short_name if s else '' }}"></div>
+    <div class="col-sm-3"><label class="form-label fw-bold">Order</label>
+        <input class="form-control" type="number" name="position" value="{{ idx }}"></div>
+</div>
+<div class="mb-2"><label class="form-label fw-bold">Home page icon</label>
+    <select class="form-select" name="icon">
+        {% for v, label in icons %}<option value="{{ v }}" {{ 'selected' if s and s.icon == v }}>{{ label }}</option>{% endfor %}
+    </select></div>
+<label class="form-label fw-bold">Description</label>
+<textarea class="form-control mb-3" name="description" rows="4" maxlength="2000">{{ s.description if s else '' }}</textarea>
+{% endmacro %}
+{% block admin %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold mb-0">Edit Services</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.dashboard') }}">Back to site text</a>
+</div>
+<p class="text-muted">Services appear on the Services page (and the home page) in "Order" number order, smallest first.</p>
+
+{% for s in items %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="post" action="{{ url_for('admin.service_save') }}" enctype="multipart/form-data">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <input type="hidden" name="id" value="{{ s.id }}">
+            {{ fields(s, loop.index0) }}
+            <label class="form-label fw-bold">Photo {% if s.photo %}<span class="fw-normal text-muted">(uploading replaces the current one)</span>{% endif %}</label>
+            {% if s.photo_url %}<div><img src="{{ s.photo_url }}" alt="" class="rounded mb-2" style="height:90px;"></div>{% endif %}
+            <input class="form-control mb-3" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+            <button class="btn btn-primary">Save</button>
+        </form>
+        <div class="d-flex gap-2 mt-2 justify-content-end">
+            {% if s.photo %}
+            <form method="post" action="{{ url_for('admin.service_remove_photo', item_id=s.id) }}">
+                <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                <button class="btn btn-outline-secondary btn-sm">Remove photo</button>
+            </form>
+            {% endif %}
+            <form method="post" action="{{ url_for('admin.service_delete', item_id=s.id) }}"
+                  onsubmit="return confirm('Delete {{ s.title|e }}?');">
+                <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                <button class="btn btn-outline-danger btn-sm">Delete service</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<div class="card shadow-sm mb-4 border-primary">
+    <div class="card-header fw-bold">Add a service</div>
+    <div class="card-body">
+        <form method="post" action="{{ url_for('admin.service_save') }}" enctype="multipart/form-data">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            {{ fields(none, items|length) }}
+            <label class="form-label fw-bold">Photo (JPG, PNG or WebP, up to 5 MB)</label>
+            <input class="form-control mb-3" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+            <button class="btn btn-primary">Add service</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

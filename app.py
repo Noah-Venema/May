@@ -1,6 +1,10 @@
 from flask import Flask, render_template
 
+from admin import admin_bp, init_admin, load_company, load_content
+
 app = Flask(__name__)
+init_admin(app)
+app.register_blueprint(admin_bp)
 
 COMPANY = {
     "name": "May Crew Contracting",
@@ -16,10 +20,13 @@ COMPANY = {
 }
 
 
+app.config["COMPANY_DEFAULTS"] = COMPANY
+
+
 @app.context_processor
 def inject_company():
     """Make company info available to all templates."""
-    return {"company": COMPANY}
+    return {"company": load_company(COMPANY), "content": load_content()}
 
 
 @app.route("/")
@@ -56,4 +63,4 @@ def payment():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5001)

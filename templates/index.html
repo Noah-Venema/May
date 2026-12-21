@@ -30,26 +30,12 @@
         <p class="text-muted">Quality craftsmanship, start to finish</p>
     </div>
     <div class="row g-4 text-center justify-content-center">
+        {% for sv in content.services %}
         <div class="col-6 col-md-4 col-lg-2">
-            <i class="bi bi-house-gear service-icon"></i>
-            <h6 class="fw-bold mt-2 mb-0">Construction</h6>
+            <i class="bi {{ sv.icon }} service-icon"></i>
+            <h6 class="fw-bold mt-2 mb-0">{{ sv.short_name }}</h6>
         </div>
-        <div class="col-6 col-md-4 col-lg-2">
-            <i class="bi bi-tools service-icon"></i>
-            <h6 class="fw-bold mt-2 mb-0">Repairs</h6>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2">
-            <i class="bi bi-bricks service-icon"></i>
-            <h6 class="fw-bold mt-2 mb-0">Drywall</h6>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2">
-            <i class="bi bi-brush service-icon"></i>
-            <h6 class="fw-bold mt-2 mb-0">Painting</h6>
-        </div>
-        <div class="col-6 col-md-4 col-lg-2">
-            <i class="bi bi-wrench-adjustable service-icon"></i>
-            <h6 class="fw-bold mt-2 mb-0">Handyman</h6>
-        </div>
+        {% endfor %}
     </div>
     <div class="text-center mt-5">
         <a href="{{ url_for('services') }}" class="btn btn-primary btn-lg px-4">See All Services</a>
@@ -87,23 +73,22 @@
     </div>
 </section>
 
+{% set ft = content.featured_testimonial %}
+{% if ft %}
 <!-- Testimonial preview -->
 <section class="container py-5">
     <div class="row justify-content-center text-center">
         <div class="col-lg-8">
-            <p class="fs-2 text-warning mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <p class="fs-2 text-warning mb-2">{{ '&#9733;'|safe * ft.rating }}</p>
             <blockquote class="blockquote">
-                <p class="fs-5 fst-italic">
-                    "May Crew came out and painted five rooms at my home in Grand
-                    Haven. They were very professional, timely and at a reasonable
-                    price."
-                </p>
+                <p class="fs-5 fst-italic">"{{ ft.quote|truncate(260, True) }}"</p>
             </blockquote>
-            <footer class="blockquote-footer">Brenda Adams</footer>
+            <footer class="blockquote-footer">{{ ft.author }}</footer>
             <a href="{{ url_for('testimonials') }}" class="btn btn-outline-secondary mt-3">Read More Reviews</a>
         </div>
     </div>
 </section>
+{% endif %}
 
 <!-- Closing CTA -->
 <section class="section-hero py-5 text-center">

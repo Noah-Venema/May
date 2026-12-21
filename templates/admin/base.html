@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Admin · {{ company.name }}{% endblock %}
+{% block content %}
+<section class="container py-5" style="max-width: 820px;">
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in msgs %}
+    <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+    {% endwith %}
+    {% block admin %}{% endblock %}
+</section>
+{% endblock %}

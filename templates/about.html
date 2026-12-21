@@ -14,18 +14,9 @@
     <div class="row align-items-center">
         <div class="col-md-7">
             <h2 class="fw-bold mb-3">Who We Are</h2>
-            <p class="fs-5">
-                {{ company.name }} is a family-owned and operated business based in
-                Allendale, Michigan. We specialize in home construction, repairs,
-                drywall installation and finishing, and painting — but we're also
-                happy to take on handyman jobs of all sizes.
-            </p>
-            <p class="fs-5">
-                What sets us apart? We treat every home like it's our own. From the
-                first phone call to the final walkthrough, we're committed to clear
-                communication, quality workmanship, and making sure you're
-                completely satisfied.
-            </p>
+            {% for para in content.about_who_paragraphs %}
+            <p class="fs-5">{{ para }}</p>
+            {% endfor %}
         </div>
         <div class="col-md-5">
             <div class="ratio ratio-4x3 photo-spot rounded d-flex align-items-center justify-content-center">
@@ -45,21 +36,17 @@
                 <p class="fs-5">
                     {{ company.name }} was built on the idea that home improvement should
                     be stress-free and straightforward.
-                    <!-- TODO: Ask Breanna for years in business -->
                     {{ company.founder }} started this company
-                    [ Years in business — ask Breanna ] years ago with a simple
+                    {% if content.about_years %}{{ content.about_years }} years ago {% endif %}with a simple
                     goal: do great work, treat people fairly, and build lasting
                     relationships with customers.
                 </p>
-                <p class="fs-5">
-                    Today, that same philosophy drives everything we do. We're proud to be
-                    a local, family-run business that serves Allendale, Grand Haven, and
-                    the surrounding West Michigan communities.
-                </p>
-                <p class="fs-5 fst-italic text-muted">
-                    <!-- TODO: Add a line about why they love what they do -->
-                    [ Add a line about why the team loves what they do ]
-                </p>
+                {% for para in content.about_story_paragraphs %}
+                <p class="fs-5">{{ para }}</p>
+                {% endfor %}
+                {% if content.about_love %}
+                <p class="fs-5 fst-italic text-muted">{{ content.about_love }}</p>
+                {% endif %}
             </div>
         </div>
     </div>
@@ -114,42 +101,21 @@
 <section class="container py-5">
     <h2 class="fw-bold mb-4 text-center">Meet the Team</h2>
     <div class="row justify-content-center g-4">
+        {% for m in content.team %}
         <div class="col-md-4 text-center">
-            <img src="{{ url_for('static', filename='img/team/josh.jpeg') }}"
-                 alt="{{ company.founder }}"
+            {% if m.photo_url %}
+            <img src="{{ m.photo_url }}" alt="{{ m.name }}"
                  class="rounded-circle mb-3 mx-auto d-block"
                  style="width: 200px; height: 200px; object-fit: cover;">
-            <h5 class="fw-bold mb-0">{{ company.founder }}</h5>
-            <p class="text-muted">Founder</p>
-            <p class="mb-0">
-                Josh has been around so long that he remembers when houses
-                came with assembly instructions written on stone tablets. As
-                the founder of May Crew Contracting, he leads every project
-                from start to finish with centuries of experience, questionable
-                dad jokes and an uncanny ability to find something that he must
-                blame on his dementia. If it can be built or dramatically
-                sighed at, Josh is your guy.
-            </p>
+            {% else %}
+            <div class="rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center bg-secondary text-white display-3"
+                 style="width: 200px; height: 200px;">{{ m.initial }}</div>
+            {% endif %}
+            <h5 class="fw-bold mb-0">{{ m.name }}</h5>
+            {% if m.role %}<p class="text-muted">{{ m.role }}</p>{% endif %}
+            {% if m.bio %}<p class="mb-0" style="white-space: pre-line;">{{ m.bio }}</p>{% endif %}
         </div>
-        <div class="col-md-4 text-center">
-            <img src="{{ url_for('static', filename='img/team/breanna.jpeg') }}"
-                 alt="Breanna"
-                 class="rounded-circle mb-3 mx-auto d-block"
-                 style="width: 200px; height: 200px; object-fit: cover;">
-            <h5 class="fw-bold mb-0">Breanna</h5>
-            <p class="text-muted">Worst Gamer Alive (Office Manager)</p>
-            <p class="mb-0">
-                Breanna may be the shortest human alive, but don't let that
-                fool you. She runs this joint with the organizational skills
-                of a NASA launch director and the patience of a kindergarten
-                teacher on a field trip. She's the friendly voice you hear on
-                the phone, the mastermind keeping our projects on track and
-                living proof that you can be terrible at video games and
-                still carry the team. Please don't ask her to play Mario Kart.
-                We have a reputation to protect.
-            </p>
-        </div>
-        <!-- TODO: Ask Breanna if she wants to include other team members -->
+        {% endfor %}
     </div>
 </section>
 

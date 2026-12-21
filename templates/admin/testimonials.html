@@ -1,0 +1,56 @@
+{% extends "admin/base.html" %}
+{% macro fields(t, idx) %}
+<div class="row g-2 mb-2">
+    <div class="col-sm-5"><label class="form-label fw-bold">Customer name</label>
+        <input class="form-control" name="author" maxlength="100" value="{{ t.author if t else '' }}" required></div>
+    <div class="col-sm-3"><label class="form-label fw-bold">Stars</label>
+        <select class="form-select" name="rating">
+            {% for n in [5, 4, 3, 2, 1] %}<option value="{{ n }}" {{ 'selected' if (t.rating if t else 5) == n }}>{{ n }}</option>{% endfor %}
+        </select></div>
+    <div class="col-sm-2"><label class="form-label fw-bold">Order</label>
+        <input class="form-control" type="number" name="position" value="{{ idx }}"></div>
+    <div class="col-sm-2 d-flex align-items-end">
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" name="featured" value="1" {{ 'checked' if t and t.featured }}>
+            <label class="form-check-label">Show on home page</label>
+        </div></div>
+</div>
+<label class="form-label fw-bold">Quote</label>
+<textarea class="form-control mb-3" name="quote" rows="4" maxlength="3000" required>{{ t.quote if t else '' }}</textarea>
+{% endmacro %}
+{% block admin %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold mb-0">Edit Testimonials</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.dashboard') }}">Back to site text</a>
+</div>
+<p class="text-muted">Shown on the Testimonials page in "Order" number order. The first one ticked "Show on home page" appears on the home page (long quotes are shortened there).</p>
+
+{% for t in items %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="post" action="{{ url_for('admin.testimonial_save') }}">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <input type="hidden" name="id" value="{{ t.id }}">
+            {{ fields(t, loop.index0) }}
+            <button class="btn btn-primary">Save</button>
+        </form>
+        <form class="mt-2 text-end" method="post" action="{{ url_for('admin.testimonial_delete', item_id=t.id) }}"
+              onsubmit="return confirm('Delete this testimonial?');">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <button class="btn btn-outline-danger btn-sm">Delete</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+
+<div class="card shadow-sm mb-4 border-primary">
+    <div class="card-header fw-bold">Add a testimonial</div>
+    <div class="card-body">
+        <form method="post" action="{{ url_for('admin.testimonial_save') }}">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            {{ fields(none, items|length) }}
+            <button class="btn btn-primary">Add testimonial</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold mb-0">Edit Website</h1>
+    <div class="d-flex gap-2 flex-wrap justify-content-end">
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.services') }}">Edit services</a>
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.testimonials') }}">Edit testimonials</a>
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.team') }}">Edit team</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.password') }}">Change password</a>
+        <form method="post" action="{{ url_for('admin.logout') }}">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <button class="btn btn-outline-secondary btn-sm">Log out</button>
+        </form>
+    </div>
+</div>
+
+<form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    {% for title, fields in sections %}
+    <div class="card shadow-sm mb-4">
+        <div class="card-header fw-bold">{{ title }}</div>
+        <div class="card-body">
+            {% for key, label, kind, help in fields %}
+            <div class="mb-3">
+                <label class="form-label fw-bold" for="{{ key }}">{{ label }}</label>
+                {% if kind == 'line' %}
+                <input class="form-control" id="{{ key }}" name="{{ key }}" maxlength="200" value="{{ values[key] }}">
+                {% else %}
+                <textarea class="form-control" id="{{ key }}" name="{{ key }}" rows="{{ 7 if kind == 'text' and key == 'about_who' else 4 }}" maxlength="4000">{{ values[key] }}</textarea>
+                {% endif %}
+                {% if help %}<div class="form-text">{{ help }}</div>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+    <button class="btn btn-primary btn-lg">Save changes</button>
+    <a class="btn btn-link" href="{{ url_for('home') }}" target="_blank">View site</a>
+</form>
+{% endblock %}
